@@ -1,120 +1,91 @@
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1001.1796521705605492905
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20030.1796660014288037419
  for <meta-arm@lists.yoctoproject.org>;
- Sat, 05 Dec 2026 17:48:25 -0800
+ Mon, 07 Dec 2026 08:13:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=G2FCwyqN;
- spf=pass (domain: gmail.com, ip: 74.125.82.49, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d60183f9so2710421c88.1
-        for <meta-arm@lists.yoctoproject.org>; Sat, 05 Dec 2026 17:48:25 -0800 (PST)
+ dkim=pass header.i=@kudzu.us header.s=google header.b=XUXKLtHY;
+ spf=pass (domain: kudzu.us, ip: 209.85.219.42, mailfrom: jdmason@kudzu.us)
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-92125687442so39336306d6.2
+        for <meta-arm@lists.yoctoproject.org>; Mon, 07 Dec 2026 08:13:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796521705; x=1797126505; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c0t04g34RhDL4sPVi6ftLlEcjXwFUFOde/EOKJE9u88=;
-        b=G2FCwyqN/rKPCwvtl2vXW7H+Z9ycD5hjac1a46TAxGBoXa43ZP/8B0rOa2BwCpK6dJ
-         droBWCqgzkjj1JNFE1BViRFdazwvjJp6m1+yiMww1QKHII3jtXYIDPoUBGpPDDgS2bNK
-         c2kKDeXDZctwZFwNr604xy0x6B3ITUvqa21c2HsPkjbuHLXmLUlNRgnJL4TY5q3LyPGp
-         THZsVNJlalWX01lXWX8DYrHh6fYHYCVHU/ebrgildzznwfGdeb+JOuH/q0mp0if/P1QP
-         87XQ2GSOMy5Motazi30GpdmFz9Ji+cbDMf/Ntm7DzszNZ+ARoOicryrp2R7AlEGsD16Q
-         6lXA==
+        d=kudzu.us; s=google; t=1796660013; x=1797264813; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hoEOfei0E910H7HNEa3pQ98DOKqEa8l4MxagNcDme4g=;
+        b=XUXKLtHYx1qClxq+7a+NCBONMz/wLTMdBPp8KFsF6YFWxtN2T8CUEZHLUh1hPQm/nK
+         ZD6MqTnuapyLLATemGdnGxRfnhisytgRk31S7QguLCaP3ImPgvyYl+nU5Glu+n84OoCq
+         jl2ka3J5uV3e90EuhUygJIZBdsAcPMvj1oJSriTh0ht7z6fNadLZw1cAq5RWpbTEEHJs
+         C0HsgCT1gN46e1WMRA38csccLCQYydfvcwusp/WUx+eui5mo3U3D3jxyOEvBa5T3eah8
+         UchKkgnE0g9bThVyWw1smWuhEZCrcLv1orRd10UN5RpSP06HB+g40ROMBvnMURzOZGln
+         M1qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796521705; x=1797126505;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=c0t04g34RhDL4sPVi6ftLlEcjXwFUFOde/EOKJE9u88=;
-        b=yiZMhcqsiTEiZRRqpAk94z8scJum8CKBjwrsC0T4395KwQABMtTfBzTmLiBve2gy9i
-         BXTMy6G5fiNGnRg+I5iWnEduic94smjw0V27gDNqBWKBgUOHdqI46ML37iu8/00sDuf4
-         SjimT2dZPKBkahJNp6dF/HEaW9/CYjjhFFNp4zG8PD9jwZd7tfDBet8nCkha6HBxJenf
-         RYwpgTwk1z4IhSR78/3So9FuzfCCwy04RP1ULHMXM+K2EUFRxL5GyRJcYht32Y5QckhY
-         gf5oDuoAwhRApQjX2ZLqxBFHbijZ6pUhdc+WsExRE7x5veizkvdz69HB3j1rW3K2N9Nu
-         HXHA==
-X-Gm-Message-State: APuU4Z9zZUPhA7d8i3atoMHuzoCp+j8hpLjfu2I6AftHhTcJWLMoiX5L
-	Q251K4ytO5X9iaZNmYVGwcNlPX3Aftm+TVLb6NvdNrdcDKOKrdNxyvdoj8tOg90oEmgCSw==
-X-Gm-Gg: AZFdTZdF1ZPPhFcjwyFTtzSGk6+QBt23EsaAm1E6h4gN/3gcpse+AM37p+e6+QWPQLw
-	IqVzeRUwu1Ic/EO2KB3ec/cvPztgXgCF9oSfbzibAs5arb4N5tlfh/SGqj4lKIEB8QAwEdruKAB
-	R9NlE6NiUjRbvZqi/FDiZNHrgfXXj/jvWWG+fdcNm/K9ljdn4NBpkgMMfQJ7NpYfDcP4gH1m5ry
-	LwfziDMPruLGfvtNDl/ETx5J7lopMCjTBp5PmpOcnJK//VZh4WTCnmGs7pypS5mxozzAwYMxRsB
-	yK8Xwo6cncuZoSw6A14BZ3vNAbH0XYEz+GLBaCx6H/2JEdR7b+DcMkLE6rDwduv7T7yL0l86bln
-	LqsStCZxlMrPAs0jkDuL1NjHVTGqx5bk/PfJlgBxBOdG13onZsWAoG/ZJiOMB1bDGmUKRXWchbp
-	fYdxJWpbVZsRCLAcWu4qtWSkScUf1Picp1txgfCmyr2EnsQfUu9GscaV/j5tzJGO4C/cls3FwpK
-	rbhMIDYnLfKvnu7o/7CPrfeBSujV/wkQ1PHLV/TOZcaaOGAefRfEmguUlmFBSJIrubsUhAxoGef
-	0xBTrTlh8hlS1z44D68Pm+Df+hKAaMfkz7IDHRtG7amWrMzcAeOAWRJFSJ8VOHIFpejSZvBaH+J
-	hQGA69i8hj8n5GF0w91IXjV7MM3IozApPS4NUVz88hXuMXbB4eMufzGkuGdb9TIa6jYe5SY75Eo
-	0bgG+TBQzAMsI8uO4JJklXsZACfkrl0luxWz7qRskTL1mCTIzAmOTxqTQ6nzK8JtYk1TCNsFXP1
-	hxy5FAsueyrXUs3caeRr/hZEwEAHxSgEGrpAUF9z9LKRRBL2dat9zbfpMRrb309D3yhAZfAOVzD
-	Z2w+
-X-Received: by 2002:a05:7022:b04b:20b0:143:26cf:8615 with SMTP id a92af1059eb24-1b5d7239632mr6435365c88.25.1796521704457;
-        Sat, 05 Dec 2026 17:48:24 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6480265sm21642550c88.14.2026.12.05.17.48.23
-        for <meta-arm@lists.yoctoproject.org>
+        d=1e100.net; s=20260707; t=1796660013; x=1797264813;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hoEOfei0E910H7HNEa3pQ98DOKqEa8l4MxagNcDme4g=;
+        b=IiqdSezxgUrDExD2RNT9mF0PSPMYpBYOVKPlV1yMLbucK9Uu44v2MnWUwg2hqI5yCj
+         A+hp0EDtPUrurGydx4WaCjVmV022DxjCLwlrLmLlf1iqxuNljb91VwSy6YUeGRZXGKBK
+         I6P/W2y3T79vLhvMYna1tdRHoA2fVvRtHxP3ONo5R9Y0lq30wYZRdLib9V7qTWsGO50A
+         5WZ2l41Qu4V1yHpnOK3KUgk0FwvxoqO6QQBYfZH5KY8wKQrMUHCNz+t2DJVcZpGeL0sU
+         ALrRxQomSUJQiIPagI7iGP4JUjyBd8h3HOzEpI+c7vlYxwfbZvcFVh2+7tZTzukvoIm4
+         7IfA==
+X-Gm-Message-State: AB4q+uENUc4Wz4eL0a8Lgrx2L5uPaXjyBHCE7zxL+l7kLgWF/i/zw6dD
+	b7330aXEmoAgczOJSBYHb+62Sk00t9l9EzeEcN6O21IIaeK1tQUfTxtWZd1a0cjshCxU0RULW8d
+	uiKC1Ww==
+X-Gm-Gg: AZFdTZejteCngy2uLwSVZQydKWiapYztjLL5TM/hSbHZ8HPnXU6ORKhWKWTddFQx6GI
+	equ9OdaepErF25ZmoYvyIVB3gPtYK06g3KY68o0ENGV9pMWfX2tIXnHPoCirDg6bucsDSFdyo01
+	uqZohllfGs9s0OiqlIMuX7+gEx3VpsNNXHzCkzm3BEGsmepMxobA57JEXNw4mHPFjA0xsddjufO
+	dmRjMy/miP87bEEt/9U65dJGAW2m2i0cH4eJejsxWFLbcor2dSGVkYwX1tMqjOpZanzg2Lnb7wg
+	0yFMSl4xniKivrV6KTWiQGaTRXN0h/FtpxhMY0oAFaeLbuJrtBrENckdFm0onIEn/lkykoMHvJz
+	vOCbvDxjjVgZJ0zx9/tdUkJWN7uALhCzXY0DeqvGYwi6f5nTZwTq3aTvDvGDHN3FGPYvQLgVy/c
+	ZzbIP3E+MhgxZn738XFfXIeSYpabWLfoBqPIs3ClNmR0WJlhVRIA9VeernYWBOYItp3/72/5hf3
+	kpbOB/1kpORr+l9jXkPk9guyOYVy7bv231Ms9+Cz0sGiVhIzL1p0TeofSTsPT7/IEvGUmermD+D
+	SZ4J5KBEod1NAf8RYPACte3V4uTVEgOMAiTD31iU
+X-Received: by 2002:ad4:5d4a:0:b0:923:a51c:fd7d with SMTP id 6a1803df08f44-923a51d0079mr48199176d6.44.1796660013069;
+        Mon, 07 Dec 2026 08:13:33 -0800 (PST)
+Return-Path: <jdmason@kudzu.us>
+Received: from localhost ([136.56.27.188])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04150b5sm93692826d6.0.2026.12.07.08.13.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 17:48:23 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: meta-arm@lists.yoctoproject.org
-Subject: [PATCH] scripts/machine-summary: Find layers with the new layer format
-Date: Sat,  5 Dec 2026 17:48:22 -0800
-Message-ID: <20261206014822.1502559-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 07 Dec 2026 08:13:32 -0800 (PST)
+From: Jon Mason <jdmason@kudzu.us>
+X-Google-Original-From: Jon Mason <jon.mason@arm.com>
+To: meta-arm@lists.yoctoproject.org,
+	Jon Mason <jon.mason@arm.com>
+Subject: Re: [PATCH 1/2] arm-bsp: expand RDN2 and RDV2 FVP device tests
+Date: Mon,  7 Dec 2026 11:13:25 -0500
+Message-Id: <179666000780.660434.555944320893877304.b4-ty@arm.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261204174642.60887-1-jon.mason@arm.com>
+References: <20261204174642.60887-1-jon.mason@arm.com>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 List-Id: <meta-arm.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Sun, 06 Dec 2026 01:48:32 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7234
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Mon, 07 Dec 2026 16:13:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7235
 
-Layers no longer set BBFILE_PATTERN_<layer>, so layer_path() cannot find
-any layer and the script fails. Use LAYERDIR_<layer>, and the new layer
-names oe-core and meta-arm-toolchain.
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- scripts/machine-summary.py | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+On Fri, 04 Dec 2026 12:46:41 -0500, Jon Mason wrote:
+> Enable CPU hotplug, RTC, watchdog, and networking checks for both
+> reference design machines. Count ACPI CPUs through sysfs and accept
+> the EFI RTC driver.
+> 
+> The virtio RNG checks are enabled with the EDK2 source updates that
+> add their ACPI device descriptions.
+> 
+> [...]
 
-diff --git a/scripts/machine-summary.py b/scripts/machine-summary.py
-index c9c9242a..11405c1a 100755
---- a/scripts/machine-summary.py
-+++ b/scripts/machine-summary.py
-@@ -41,12 +41,10 @@ def layer_path(layername: str, d) -> pathlib.Path:
-     if layername in layer_path.cache:
-         return layer_path.cache[layername]
- 
--    bbpath = d.getVar("BBPATH").split(":")
--    pattern = d.getVar('BBFILE_PATTERN_' + layername)
--    for path in reversed(sorted(bbpath)):
--        if re.match(pattern, path + "/"):
--            layer_path.cache[layername] = pathlib.Path(path)
--            return layer_path.cache[layername]
-+    path = d.getVar("LAYERDIR_" + layername)
-+    if path:
-+        layer_path.cache[layername] = pathlib.Path(path)
-+        return layer_path.cache[layername]
-     return None
- 
- def get_url_for_patch(layer: str, localpath: pathlib.Path, d) -> str:
-@@ -54,9 +52,9 @@ def get_url_for_patch(layer: str, localpath: pathlib.Path, d) -> str:
- 
-     # TODO: use layerindexlib
-     # TODO: assumes default branch
--    if layer == "core":
-+    if layer == "oe-core":
-         return f"https://git.openembedded.org/openembedded-core/tree/meta/{relative}"
--    elif layer in ("meta-arm", "meta-arm-bsp", "arm-toolchain"):
-+    elif layer in ("meta-arm", "meta-arm-bsp", "meta-arm-toolchain"):
-         return f"https://git.yoctoproject.org/meta-arm/tree/{layer}/{relative}"
-     else:
-         print(f"WARNING: Don't know web URL for layer {layer}", file=sys.stderr)
-@@ -87,7 +85,7 @@ def harvest_data(machines, recipes):
-     import bb.tinfoil
-     with bb.tinfoil.Tinfoil() as tinfoil:
-         tinfoil.prepare(config_only=True)
--        corepath = layer_path("core", tinfoil.config_data)
-+        corepath = layer_path("oe-core", tinfoil.config_data)
-         sys.path.append(os.path.join(corepath, "lib"))
-     import oe.recipeutils
-     import oe.patch
+Applied, thanks!
+
+[1/2] arm-bsp: expand RDN2 and RDV2 FVP device tests
+      commit: 5a9b4704393b06664cd977c1db795b6a18176b4e
+[2/2] arm-bsp: remove FVP boot menu delays
+      commit: 350868987b0dcff06d7e7eed5c1afe9d3093466a
+
+Best regards,
+-- 
+Jon Mason <jon.mason@arm.com>
