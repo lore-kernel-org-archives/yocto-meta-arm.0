@@ -1,160 +1,289 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12672.1797607172475204040
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14403.1797612858706251360
  for <meta-arm@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 07:19:33 -0800
+ Fri, 18 Dec 2026 08:54:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=clAxa7qb;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so1406809f8f.3
-        for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 07:19:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797607171; x=1798211971; darn=lists.yoctoproject.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=uvdam2vBaNZKtG1dya0StGCaiGa/RFhg9Di3a2hRyAU=;
-        b=clAxa7qbKUugwr03fCRp8DZXAc7d/lXHlsBDSPGECqTUG9oLZA+wv2WXBJewAfxPhj
-         eLUwW4ffTxG8vC6yYa12RNukxDa6bkrlrCS+Zqz1VWeEo5ysvwpOQ3B0o7YMGmk5YgcO
-         a1HKhYJJB5RxH4dg48gwSYDvr3DrpVh4T1dNw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607171; x=1798211971;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uvdam2vBaNZKtG1dya0StGCaiGa/RFhg9Di3a2hRyAU=;
-        b=XX7vIqn/0+NZRcx1vEOajxTlCZ9jx6KHNmsnqLxS13vGNSj6d7IBsU2BI03vyT4kT1
-         RjUD0sJ0jAH87e2hS/bt2xqWZu5xezJQGOzF3tOU52asdXbzEUXRSOX1WhN0QmakVCXi
-         +y86bP61mbA3TfruuvFEMttiV0WdtqkYAVF2Zh223tk4cz7LZp6PihgtwlPwT+eo5M7e
-         Ghu847l9u7UqIzWfUAeMz2vCnuiG4js9l8srsi0rBLc/fWJUWKO9/+Z6It9vuUiVa/pE
-         KCo5XYSe4HkV0HhdnhqNcMkVR0Iq94uTKU+zlODeHsMP8e2uNaYs/4tFjcJpGpNEk27Q
-         +BPA==
-X-Forwarded-Encrypted: i=1; AL+hErHfid4YUvGC4QAZqc6OogLNUWsbLoAjUF46gZ7SoSEEGKL/4WX5D4byGJehzPQ8s67TjqO0AQq+Cg==@lists.yoctoproject.org
-X-Gm-Message-State: AB4q+uHGPyBPHVtq1KyqSq7fidLkulW73xmLdpEr8TibDdR45awHM4Q+
-	vSgB3XlNfKiVNNhcA9/dy5aszN5Klhm6EoZ7DdTwQXKEPsQyfsIbUMLFXGqAXiLPvOs=
-X-Gm-Gg: AZFdTZcyjjq05TIA5vmpcd3h/KHYPs1zvSxLAi4pAQUD/u+mA9b8tTH0eUBZ7hn9YN5
-	5Cb+S4uEDbrjRzhoNWOYoYq6Nm/1/r0hWl9cVKjyn3noichmfpQnNzdC498d8LEiKN8vR4G7qMC
-	WevTEQD0RFai/5MCfvFZOFTYvbYjpiDoA9aES7HFBHz+MhB8GxGldDlWBAUWzrO1fltPqQBVq+C
-	RW+9sEXcca+4QuQql2x8TaHoFNC4/B3yxfesz53z3g3sdkxc9+iwT9n9JeYOT7hY1kQOWnw+31a
-	XrUQ1S2UYDw8a4O8RFjCxIPOCBs232sfr/mutHuEBHqMmC96E9ZNrBLTkyax/JaTfrXMzesQDqV
-	zwmWTcyUbSoR0XyY2f5zpWqDhWDgy1VG2VPW7BbD8y8V3PAspVRSr4toHxQE07v+8zXt5HU5LYY
-	UiN3NC31mYsjqr0HNUnimYrn1PUv//v36z67SsQ8yD+5fnd6xtdpebEOggs99MvJFnvbFKdmYz2
-	mUzlXN59aorvvQ7sx0H4xCF09EVC06W4fd6V7Y659P6ChMpDqkwBPoQtnb5c3GWmbs3yCYJwulc
-	OwbKHILbxM0LyeHuZQGYorlznhWdSMgmth2YwbfF/f0rjJkW70OCjG7BT9XRZc+ZxELtcM+9Ovh
-	IDjqUFpeBWZ9wmGEp7XGoTE8h4PqUNza7fGvknyQAXuQD9CLCkJ9/hzIedA==
-X-Received: by 2002:a05:6000:268a:b0:4eb:9983:4d17 with SMTP id ffacd0b85a97d-4ec207d0adfmr9918456f8f.54.1797607170749;
-        Fri, 18 Dec 2026 07:19:30 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:860a:5c40:8c36:cb4? ([2001:8b0:aba:5f3c:860a:5c40:8c36:cb4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e600sm19028096f8f.13.2026.12.18.07.19.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:19:29 -0800 (PST)
-Message-ID: <4300c5e54f42ef4320712af55661e2e74485af06.camel@linuxfoundation.org>
-Subject: Re: [meta-arm] [OE-core] [RFC PATCH 0/4] Move generic OP-TEE
- recipes from meta-arm to oe-core
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: jdmason@kudzu.us, mikko.rapeli@linaro.org
-Cc: Nylon Chen <nylon.chen@sifive.com>, 
-	openembedded-core@lists.openembedded.org, thomas.perrot@bootlin.com, 
-	ross.burton@arm.com, raj.khem@gmail.com, quaresma.jose@gmail.com, 
-	meta-arm@lists.yoctoproject.org, peter.lin@sifive.com, zong.li@sifive.com, 
-	greentime.hu@sifive.com, michelangelo.desimone@sifive.com
-Date: Fri, 18 Dec 2026 15:19:28 +0000
-In-Reply-To: <CAPoiz9zGeWkZHrHZ1Bn5=kESymGa9NYMwgeEknQJr1BxxcGuOw@mail.gmail.com>
-References: <20261217095511.909837-1-nylon.chen@sifive.com>
-	 <ayPS_8ssrqPQLAio@nuoska>
-	 <CAHh=Yk-WSCvbBz0eu0Oczk0ZaSSpZTGqymtjbXwdWvNXuxTEXQ@mail.gmail.com>
-	 <18F24B6A6F4E5ADB.1106168@lists.openembedded.org> <ayTwFRw-eMmllIkv@nuoska>
-	 <CAPoiz9zGeWkZHrHZ1Bn5=kESymGa9NYMwgeEknQJr1BxxcGuOw@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=jGk8UEMP;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 77C8C1476
+	for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 08:54:15 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D2C803F86F
+	for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 08:54:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612858; bh=ypK8QKX3EIeeqVbvmtgGsGbO5cRSYV916nprP60HUf8=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=jGk8UEMP+i+JEMyrqbHnD9xd4xzE9Huh5FDKaAJuyMjakj5OlXPKUQ+ZkEIcPcyhX
+	 nEE5p8AN0wiznr57PajwfZTBMEtR0hc2mi32wd4QsG9f6mkjs6J4yt5cav5fN8e8Rs
+	 O748WFffmT3H4/YoY7+P2tg+T+iSkJyLWzlStGto=
+From: Ross Burton <ross.burton@arm.com>
+To: meta-arm@lists.yoctoproject.org
+Subject: [PATCH 4/5] CI: add staging patch for meta-secure-core
+Date: Fri, 18 Dec 2026 16:54:11 +0000
+Message-ID: <20261218165412.602896-4-ross.burton@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218165412.602896-1-ross.burton@arm.com>
+References: <20261218165412.602896-1-ross.burton@arm.com>
 MIME-Version: 1.0
+X-ARM-No-Footer: NoDisclaimer
+Content-Transfer-Encoding: quoted-printable
 List-Id: <meta-arm.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 15:19:37 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7256
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 16:54:25 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7260
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, 2026-12-18 at 08:50 -0500, Jon Mason via meta-arm wrote:
-> On Fri, Dec 18, 2026 at 3:34=E2=80=AFAM Mikko Rapeli via openembedded-cor=
-e
-> <mikko.rapeli=3Dlinaro.org@lists.openembedded.org> wrote:
-> >=20
-> > Hi,
-> >=20
-> > On Fri, Dec 18, 2026 at 10:21:57AM +0200, Mikko Rapeli via openembedded=
--core wrote:
-> > > On Fri, Dec 18, 2026 at 10:19:47AM +0800, Nylon Chen wrote:
-> > > > Hi Mikko,
-> > > > Thanks for the detailed suggestions. I agree these are valuable, an=
-d I
-> > > > would like to keep them out of the current series so that v2 review
-> > > > can stay focused on the restructuring Jose asked for.
-> > > > My proposal is to handle them as follow-up series after v2 lands:
-> > > >=20
-> > > > - Series A: porting the oeqa runtime wrapper for optee-test, plus a
-> > > > selftest that builds the same configuration as qemuarm64-secureboot
-> > > > and runs optee-test via oeqa on qemuarm64 (with other architectures
-> > > > able to follow the same pattern).
-> > > >=20
-> > > > - Series B: the optee-ftpm recipe and its matching oeqa runtime tes=
-t.
-> > > > Would this work for you? I would also appreciate the meta-arm
-> > > > maintainers' view on the maintenance burden of this build and test
-> > > > setup, as it will help shape Series A and B.
-> > >=20
-> > > Sure, these are ok for me. But I have gotten the impression that
-> > > recipes can only be added to oe-core if they are covered by active
-> > > build configurations with tests. I guess Richard decides on this.
-> > > Maybe this could also be codified in oe-core README.md.
-> > >=20
-> > > Options are to include OP-TEE in default build configs for qemu machi=
-nes,
-> > > maybe not such a good idea, or to separate the config and tests into =
-a selftest,
-> > > though usually these are for bbclasses. Maybe this is an exception si=
-nce the recipe
-> > > and its tests span from boot firmware to kernel and userspace and all=
- of these need
-> > > to work together.
-> >=20
-> > Or another idea could be to provide qemuarm64-secureboot type machine c=
-onfiguration
-> > with OP-TEE in meta-yocto with tests to match the full stack.
-> >=20
-> > For genericarm64 machine in meta-yocto, we have already enabled OP-TEE =
-and RPMB support in
-> > linux-yocto kernel config but the oe-core/meta-yocto builds and images =
-are missing
-> > optee-client and optee-test and the oeqa runtime tests to verify the st=
-ack. And major
-> > limitation is that genericarm64 does not build the boot firmware. That =
-is supposed to
-> > be on HW already, possibly with OP-TEE. And sadly OP-TEE tests are very=
- specific
-> > the exact version version of OP-TEE in firmware so it's hard to get tes=
-ts passing
-> > on different versions of OP-TEE in firmware of various boards.
->=20
-> Even worse, no one is actively running them as a part of CI because
-> they take anywhere from 30 mins to 2 hours, depending on the (virtual)
-> platform.
->=20
-> Putting qemuarm64-secureboot in meta-yocto (or really anywhere outside
-> of meta-arm) is going to be painful because that will require
-> including meta-arm for Trusted Firmware A, and I think this would be a
-> deal breaker for RP (but I'll let him say that).=C2=A0 Really, anything A=
-rm
-> is going to need tf-a.
+This is being upstreamed:
 
-I'd be reluctant to have meta-yocto require meta-arm, that seems more
-of a clear sign some pieces should be in core.
+https://github.com/Wind-River/meta-secure-core/pull/161.
 
-> Would the AB be free to do occasional runs of optee tests if it were adde=
-d?
+Signed-off-by: Ross Burton <ross.burton@arm.com>
+---
+ ci/meta-secure-core.yml |   4 +
+ meta-secure-core.patch  | 182 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 186 insertions(+)
+ create mode 100644 meta-secure-core.patch
 
-30 mins of tests is probably ok, we have other ptests which probably take l=
-onger?
+diff --git a/ci/meta-secure-core.yml b/ci/meta-secure-core.yml
+index ea58cad919..8ca19ae411 100644
+--- a/ci/meta-secure-core.yml
++++ b/ci/meta-secure-core.yml
+@@ -10,6 +10,10 @@ repos:
+       meta-secure-core-common:
+       meta-signing-key:
+       meta-efi-secure-boot:
++    patches:
++      bools:
++        repo: meta-arm
++        path: meta-secure-core.patch
+=20
+ local_conf_header:
+   meta-secure-core:
+diff --git a/meta-secure-core.patch b/meta-secure-core.patch
+new file mode 100644
+index 0000000000..d047c77461
+--- /dev/null
++++ b/meta-secure-core.patch
+@@ -0,0 +1,182 @@
++diff --git c/meta-efi-secure-boot/recipes-base/packagegroups/packagegrou=
+p-efi-secure-boot.bb w/meta-efi-secure-boot/recipes-base/packagegroups/pa=
+ckagegroup-efi-secure-boot.bb
++index 7ccf219..0ac00ac 100644
++--- c/meta-efi-secure-boot/recipes-base/packagegroups/packagegroup-efi-s=
+ecure-boot.bb
+++++ w/meta-efi-secure-boot/recipes-base/packagegroups/packagegroup-efi-s=
+ecure-boot.bb
++@@ -1,13 +1,8 @@
++ DESCRIPTION =3D "EFI Secure Boot packages for secure-environment."
++-LICENSE =3D "MIT"
++-LIC_FILES_CHKSUM =3D "\
++-    file://${COMMON_LICENSE_DIR}/MIT;md5=3D0835ade698e0bcf8506ecda2f7b4=
+f302 \
++-"
++=20
++-S =3D "${UNPACKDIR}"
+++inherit packagegroup
++=20
++ SELOADER_PKG =3D "${@'seloader' if d.getVar('UEFI_SELOADER') =3D=3D '1'=
+ else ''}"
++-ALLOW_EMPTY:${PN} =3D "1"
++=20
++ pkgs =3D "\
++     grub-efi \
++@@ -29,5 +24,3 @@ kmods =3D "\
++=20
++ RRECOMMENDS:${PN}:x86 +=3D "${kmods}"
++ RRECOMMENDS:${PN}:x86-64 +=3D "${kmods}"
++-
++-IMAGE_INSTALL:remove =3D "grub"
++diff --git c/meta-efi-secure-boot/recipes-core/images/kernel-initramfs-e=
+fi-secure-boot.inc w/meta-efi-secure-boot/recipes-core/images/kernel-init=
+ramfs-efi-secure-boot.inc
++index 74f8866..8d830c7 100644
++--- c/meta-efi-secure-boot/recipes-core/images/kernel-initramfs-efi-secu=
+re-boot.inc
+++++ w/meta-efi-secure-boot/recipes-core/images/kernel-initramfs-efi-secu=
+re-boot.inc
++@@ -2,7 +2,7 @@ DEPENDS +=3D "openssl-native"
++ inherit user-key-store deploy
++=20
++ # Always fetch the latest initramfs image
++-do_install[nostamp] =3D "1"
+++do_install[nostamp] =3D True
++=20
++ fakeroot python do_sign() {
++     if d.getVar('BUNDLE') =3D=3D '0':
++diff --git c/meta-efi-secure-boot/recipes-kernel/linux/linux-yocto-efi-s=
+ecure-boot.inc w/meta-efi-secure-boot/recipes-kernel/linux/linux-yocto-ef=
+i-secure-boot.inc
++index e42944e..16313bf 100644
++--- c/meta-efi-secure-boot/recipes-kernel/linux/linux-yocto-efi-secure-b=
+oot.inc
+++++ w/meta-efi-secure-boot/recipes-kernel/linux/linux-yocto-efi-secure-b=
+oot.inc
++@@ -57,7 +57,7 @@ fakeroot python do_sign_bundled_kernel() {
++     if d.expand('${UEFI_SB}') !=3D '1':
++         return
++=20
++-    if (d.expand('${INITRAMFS_IMAGE}') =3D=3D '') or (d.expand('${INITR=
+AMFS_IMAGE_BUNDLE}') !=3D '1'):
+++    if (d.expand('${INITRAMFS_IMAGE}') =3D=3D '') or (d.getBool('INITRA=
+MFS_IMAGE_BUNDLE') !=3D '1'):
++         return
++=20
++     import shutil
++@@ -83,7 +83,7 @@ do_sign_bundled_kernel[prefuncs] +=3D "check_deploy_ke=
+ys"
++ do_sign_bundled_kernel[prefuncs] +=3D "${@'check_boot_public_key' if d.=
+getVar('GRUB_SIGN_VERIFY') =3D=3D '1' else ''}"
++=20
++ python() {
++-    if d.getVar('INITRAMFS_IMAGE') and bb.utils.to_boolean(d.getVar('IN=
+ITRAMFS_IMAGE_BUNDLE')):
+++    if d.getVar('INITRAMFS_IMAGE') and d.getBool('INITRAMFS_IMAGE_BUNDL=
+E')):
++         bb.build.addtask('do_sign_bundled_kernel', 'do_deploy', 'do_bun=
+dle_initramfs', d)
++ }
++=20
++diff --git c/meta-encrypted-storage/recipes-base/packagegroups/packagegr=
+oup-luks.inc w/meta-encrypted-storage/recipes-base/packagegroups/packageg=
+roup-luks.inc
++index d60131f..2aa483e 100644
++--- c/meta-encrypted-storage/recipes-base/packagegroups/packagegroup-luk=
+s.inc
+++++ w/meta-encrypted-storage/recipes-base/packagegroups/packagegroup-luk=
+s.inc
++@@ -1,11 +1,4 @@
++-LICENSE =3D "MIT"
++-LIC_FILES_CHKSUM =3D "\
++-    file://${COMMON_LICENSE_DIR}/MIT;md5=3D0835ade698e0bcf8506ecda2f7b4=
+f302 \
++-"
++-
++-ALLOW_EMPTY:${PN} =3D "1"
++-
++-S =3D "${UNPACKDIR}"
+++inherit packagegroup
++=20
++ RDEPENDS:${PN} +=3D "\
++     cryptfs-tpm2 \
++diff --git c/meta-integrity/recipes-base/packagegroups/packagegroup-ima.=
+inc w/meta-integrity/recipes-base/packagegroups/packagegroup-ima.inc
++index 87ae2e0..4eff3d7 100644
++--- c/meta-integrity/recipes-base/packagegroups/packagegroup-ima.inc
+++++ w/meta-integrity/recipes-base/packagegroups/packagegroup-ima.inc
++@@ -1,11 +1,4 @@
++-LICENSE =3D "MIT"
++-LIC_FILES_CHKSUM =3D "\
++-    file://${COMMON_LICENSE_DIR}/MIT;md5=3D0835ade698e0bcf8506ecda2f7b4=
+f302 \
++-"
++-
++-S =3D "${UNPACKDIR}"
++-
++-ALLOW_EMPTY:${PN} =3D "1"
+++inherit packagegroup
++=20
++ RDEPENDS:${PN} =3D "\
++     ima-evm-utils \
++diff --git c/meta-integrity/recipes-core/initrdscripts/initrdscripts-ima=
+.bb w/meta-integrity/recipes-core/initrdscripts/initrdscripts-ima.bb
++index c7df5ca..bb44d95 100644
++--- c/meta-integrity/recipes-core/initrdscripts/initrdscripts-ima.bb
+++++ w/meta-integrity/recipes-core/initrdscripts/initrdscripts-ima.bb
++@@ -10,7 +10,7 @@ SRC_URI =3D "\
++=20
++ S =3D "${UNPACKDIR}"
++=20
++-ALLOW_EMPTY:${PN} =3D "1"
+++ALLOW_EMPTY:${PN} =3D True
++=20
++ do_install() {
++     install -m 0500 "${S}/init.ima" "${D}"
++diff --git c/meta-integrity/recipes-kernel/linux/linux-yocto-modsign.inc=
+ w/meta-integrity/recipes-kernel/linux/linux-yocto-modsign.inc
++index 35bf12b..a40dd14 100644
++--- c/meta-integrity/recipes-kernel/linux/linux-yocto-modsign.inc
+++++ w/meta-integrity/recipes-kernel/linux/linux-yocto-modsign.inc
++@@ -1,6 +1,6 @@
++ FILESEXTRAPATHS:prepend :=3D "${THISDIR}/linux-yocto:"
++=20
++-MODSIGN_ENABLED =3D "${@bb.utils.contains('DISTRO_FEATURES', 'modsign',=
+ '1', '0', d)}"
+++MODSIGN_ENABLED =3D "${@bb.utils.contains('DISTRO_FEATURES', 'modsign',=
+ 'True', 'False', d)}"
++=20
++ DEPENDS +=3D "${@'key-store openssl-native' \
++                if d.getVar('MODSIGN_ENABLED') =3D=3D '1' \
++@@ -11,7 +11,7 @@ SRC_URI +=3D "\
++        if d.getVar('MODSIGN_ENABLED') =3D=3D '1' else ''} \
++ "
++=20
++-INHIBIT_PACKAGE_STRIP =3D "${@'1' if d.getVar('MODSIGN_ENABLED') =3D=3D=
+ '1' else '0'}"
+++INHIBIT_PACKAGE_STRIP =3D "${MODSIGN_ENABLED}"
++=20
++ inherit user-key-store
++=20
++diff --git c/meta-secure-core-common/recipes-core/images/kernel-initramf=
+s.bb w/meta-secure-core-common/recipes-core/images/kernel-initramfs.bb
++index 88c5c36..e88e2af 100644
++--- c/meta-secure-core-common/recipes-core/images/kernel-initramfs.bb
+++++ w/meta-secure-core-common/recipes-core/images/kernel-initramfs.bb
++@@ -9,7 +9,7 @@ DEPENDS =3D "virtual/kernel"
++=20
++ PROVIDES =3D "virtual/kernel-initramfs"
++=20
++-ALLOW_EMPTY:${PN} =3D "1"
+++ALLOW_EMPTY:${PN} =3D True
++=20
++ B =3D "${WORKDIR}/${BPN}-${PV}"
++=20
++@@ -18,7 +18,7 @@ INITRAMFS_NAME[vardepsexclude] =3D "DATETIME"
++ INITRAMFS_EXT_NAME =3D "-${@oe.utils.read_file('${STAGING_KERNEL_BUILDD=
+IR}/kernel-abiversion')}"
++=20
++ BUNDLE =3D "${@'1' if d.getVar('INITRAMFS_IMAGE') and \
++-                    d.getVar('INITRAMFS_IMAGE_BUNDLE') =3D=3D '1' \
+++                    d.getBool('INITRAMFS_IMAGE_BUNDLE') \
++                  else '0'}"
++=20
++ python() {
++diff --git c/meta-signing-key/recipes-devtools/gen-sbkeys/gen-sbkeys.bb =
+w/meta-signing-key/recipes-devtools/gen-sbkeys/gen-sbkeys.bb
++index f4cfd55..fa8fe7c 100644
++--- c/meta-signing-key/recipes-devtools/gen-sbkeys/gen-sbkeys.bb
+++++ w/meta-signing-key/recipes-devtools/gen-sbkeys/gen-sbkeys.bb
++@@ -10,10 +10,10 @@ SRC_URI =3D "file://gen_sbkeys.sh"
++=20
++ S =3D "${UNPACKDIR}"
++=20
++-do_patch[noexec] =3D "1"
++-do_compile[noexec] =3D "1"
++-do_configure[noexec] =3D "1"
++-do_install[nostamp] =3D "1"
+++do_patch[noexec] =3D True
+++do_compile[noexec] =3D True
+++do_configure[noexec] =3D True
+++do_install[nostamp] =3D True
++=20
++ python do_install() {
++     keys_dir =3D d.getVar('SBSIGN_KEYS_DIR')
++diff --git c/meta-signing-key/recipes-support/key-store/key-store_0.1.bb=
+ w/meta-signing-key/recipes-support/key-store/key-store_0.1.bb
++index 157ba8b..1d374ff 100644
++--- c/meta-signing-key/recipes-support/key-store/key-store_0.1.bb
+++++ w/meta-signing-key/recipes-support/key-store/key-store_0.1.bb
++@@ -8,7 +8,7 @@ S =3D "${UNPACKDIR}"
++=20
++ inherit user-key-store
++=20
++-ALLOW_EMPTY:${PN} =3D "1"
+++ALLOW_EMPTY:${PN} =3D True
++=20
++ KEY_DIR =3D "${sysconfdir}/keys"
++ # For RPM verification
+--=20
+2.43.0
 
-Cheers,
-
-Richard
