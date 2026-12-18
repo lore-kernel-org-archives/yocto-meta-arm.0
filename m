@@ -1,99 +1,104 @@
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8255.1797590835620522083
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10573.1797600688493909733
  for <meta-arm@lists.yoctoproject.org>;
- Fri, 18 Dec 2026 02:47:15 -0800
+ Fri, 18 Dec 2026 05:31:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=rPL6WkzN;
- spf=pass (domain: gmail.com, ip: 209.85.222.181, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94958650b09so161110185a.1
-        for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 02:47:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797590835; cv=none;
+ dkim=pass header.i=@kudzu.us header.s=google header.b=KICqRQZX;
+ spf=pass (domain: kudzu.us, ip: 209.85.219.49, mailfrom: jdmason@kudzu.us)
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921df7e7f36so22390276d6.3
+        for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 05:31:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797600687; cv=none;
         d=google.com; s=arc-20260327;
-        b=inI3mWvXS6WH++rcdlwx5PoPUrnA9s7BSeqlixlYAXArKk+JSIzAFy1bSDDkCxWYEk
-         H35TyW7Mxlk44/XFJgpR/FnpVUy9nA9NGrl8CxmC9j7TPjfPzyD6R1fqpPwNJ9tBPwk6
-         wcKIBfTpCeqwBhP6sWabEHg0JSyYkRPFYF+sdPvTQ/HCDjU6biIeYi2qL9RFrpPeOkX5
-         /v9nT7zK/NqAO2fZ9/0AZ+wSW2YfuVBQ1iinCYLn4BYmQMIMpJf8t8urqYk4GM+uR5IK
-         ma2uTXZgGNhe2hEGacIVj5P+QX0MXL6EbqjqHC4VtONgVV8a9NTmeTEpvJhaiBbvBDol
-         Qp4A==
+        b=PO35pSi9gA8BNo560aJRAfg2vOJ67CoddkqT3nfGIe/UFAw4alnKRGOex/MYpLLvlm
+         snwH4MRMzkoqSUSCMZG8CKnDzbXCn8jnGCW7/MjhaljTeLHSKOBaOTVBWdUPKdObSSG/
+         j6LPUq0Kcu9ypeAqv/HB/vF8FyZg/MNHTbB7c9VsPQqfw1ziwZSL8Mc5JFHUp4ZQjE6e
+         JHpShdR9d0tCqmZs7hzoe85qZym7eWLB4fjsww5/SIy+KVRWmhY/YCe/e8mlzNvSnppB
+         uDNEzgJlF+jYxgWWpdjU1VjroS4a6SfXMxCLIVXcNblaxR8Ao8v9zOx7AIiGCsX4seRX
+         DJqQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        fh=IAv5iwKjB/J5jbRICiXovMAiJ25lAG937d+9iEvdP3k=;
-        b=MxvdWPY7gUKyWCXvat/HqhoZp8DDxxJ8t68ccQj9Wo8OFmDk32ghddt7EGN6D1OKLx
-         EZU2mM9KbGOxRa8RWzgMUTbofjRa4HPk/R+CR46l204iRnxiGKLM3G7oupvWRsZAWxed
-         MqUTxBc2Jx/7nJ2WBLMeJwz+c9hbyG0XWyeEPeDeWXDQ67DKn8AEscwGZo+O4Z5uUmxD
-         27ZPuLgjbBEmozWw7Gc2P8KXd4GKL7iYaJ7RU/8McF2qt5MFIlCj3kZcJA2Y6RqhQo0/
-         SOnC8zppWU/W/52tswIH4HJePq00MHD0QIfd6LCYzMYB0oMPkW34Fx2axBz0BkvSBwNF
-         Zn5A==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oUGUV0mpYqFMM4dQTZwYYoG8iQPEGdh4xEzkm/y4/z0=;
+        fh=tJ6/PBrHIbLCIqpeTf0I4RCEuuTGRjQl86dH3GrMDOc=;
+        b=kw1YD91mYiDMtPFA1KAFPsdBHS/KKZTBl3LBqr8H+KfeA0tAdDz18NTXRFCCn546C8
+         5X5xF9YHVIsDKaX3auR5PqwTT3eXSpSVdYepF6g7v5c4ThOsQsy9ZzP5G1DP//jSdgWx
+         fBmmsKiibV6iyO52e15t5FKNyRATE134ZqBq/2SA5IztoNobdFV/pHlizsAGcZhStEgi
+         nTquTieUGBlc3UvABDwAh/U5L1hAopkd/8jLxrENDuCiIati6tXm9wByskZU/g+zH/CJ
+         XX4i1+AhrnWzGCjtK6zbYhxzALBfteUnWCudbI49lWF+iKaS6sTciMO2xTpIOkU9NplJ
+         8hjw==;
         darn=lists.yoctoproject.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797590835; x=1798195635; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        b=rPL6WkzN3byj9UznGflpyKboXpIFm08ccblf3YBkaNFeUrmyL3GKjcEOus9sswZbEy
-         tkGRfjAUyp9DX1a27MPfWwvfUlpXtK1zNz+gaj+pFxhf4NCWKNdvBOx9uS04Td7LVbq9
-         abz7m+Y6dNXSS+adWZM5hxXAsDNaJwVa12nPmSihyT2mTOfrpcumt0gAXAqIjWLupN/A
-         egSvbiUcPxRN/tshJBP+dN3iS32Sz5d9as3Tf4pDkNOo77oXu4KHmOXzXpFP/MISUkdo
-         Z6rUgbgxWNCLMeeIy2XX5vLxnQkdTcWNOtP895qW630dSb7BAPswv5hamuVA106qkD83
-         yYWw==
+        d=kudzu.us; s=google; t=1797600687; x=1798205487; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oUGUV0mpYqFMM4dQTZwYYoG8iQPEGdh4xEzkm/y4/z0=;
+        b=KICqRQZXP0kE4vGMH3eZjzUGb+DclpwjN42VFpmIe7A9HXw+ISC8/1pEmKtmBo53l5
+         qPt2o3bIOMjQf+RYtjdf2ODTnDKHZpdM6yxJQEMVqu3BTh8XiM/TCOZ7dojq3SELSvdE
+         5IRuYeK6hCzv4ivMjPh+3TAiN+E2QoVhaiaaOrtP1/mge6PIRBYupAhWayMuslJiZ35M
+         12eEF3Oh6rFEe4x8tjCCwY+Yu49u3Vuou9gCsko7y7W2LRCuJH2ZKCVIgEhfcmskKn9M
+         nzG21n7zqhsZCMx2fIfgiSqj0QHBODgzjlmgwRStw6cFvemh0jaZaBp81BcIDtixFwZp
+         FGhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590835; x=1798195635;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        b=S0okh6VCOORAOEeu46Pe95dRiadZfHb73Fx1211LOYtZR9WTmO1subz6W+DD2F8d6F
-         IX+sQcNI+X4qTzCYvwLPaXxmhhvIvBynsg5FBaPlghiqGvOFks/PYuqdwzjHd6fdsUQX
-         lkQ+ENhc/SniKRTyjcmIHZ/gOw2z3ne67spFAOLtv2H4d2KMwX3WvgQR5C4FCXbMZCy9
-         CmPTwGTEjug82Ha0aiVcSwdXm1JzhhLGy2rJy28IsOJ4Al8Ocm0yVxPY3m7dLj05h6dU
-         anhTubbIrZSHmmiMILYS4TMTf4hHCnhCcPN703WtKk70Yn1vbHk5Iajxnbz4Hgj0XKso
-         GpJA==
-X-Forwarded-Encrypted: i=1; AL+hErGbH1Z9VRloCYwWzqK8eufRbEzfBBBxremgFKTSqRBzeRJAnH2uo+wXuIEVorMwfek9KqHyyjm9VQ==@lists.yoctoproject.org
-X-Gm-Message-State: AB4q+uFonbUp/C4rDvQdApjQY5utdzFwF9lMq2cQKBPIvKuzuuJ3SuwM
-	9xLkX7Q90Upp2JsrY5TYlFBpjRnc2htNf0DkXWHfMrQfIchb/axC41fTpOkZehAOWPhgQ75oMj9
-	XCMq7x36AWRM7p2oQhTuVHdTCB2loUX8=
-X-Gm-Gg: AZFdTZe9j4WRICdbJ+iqklYh1Mus/BMp24ApTXRC3uhpkhS6kFhz/3GpWnu4mXklmU6
-	N1gq5s5k/ehl85UbCTYurtxJkSql2QqG6j8QOb9C7rpxhCRZuM2eZbByXd+MTJf7yE/j2QKuWaV
-	mKHzt6SUa/ggp0Yci4nE1UoMjJKI2MLK63PIDVYLG3VSftFyJpS5Fp2qXVomI6BLLwhYjp3hFwm
-	DyJml99zRmQ3zWh+P6mNjzJh9OYrdYBzR+h60Hex9IKT+FnzwiKIKSdSHQG66lUNKq3po6uJ4gx
-	0eTKXWfOyMwzQNebwGX1jTLepglhEib4kk2EftU0dqPlew3EZNAtJYEvdCwGUHdD5VKneQ3jcwR
-	PIfFfWxvWcrawhyWKJVXwPlV+HII/BEd+HI6ynm4cAsoARIIOYfHYXyUyvSxArzjVMUouTJ6ZFd
-	JF+/WNPEJSr1QJHL9s
-X-Received: by 2002:a05:620a:2a12:b0:949:7502:697 with SMTP id
- af79cd13be357-9504eb6129bmr341762085a.63.1797590834672; Fri, 18 Dec 2026
- 02:47:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797600687; x=1798205487;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oUGUV0mpYqFMM4dQTZwYYoG8iQPEGdh4xEzkm/y4/z0=;
+        b=OHeSU9W77pykCoftUVIzqNB1QTvLKm1s10ZZofldoeUDOaVXwDlwk8ORzL/GB8IdP8
+         f9O24PX+oZnj5KHX8eyD8AoGCgDJzTCg/R/5Ow9srtlW2mLQQfRR/gFP8DEMy0ETaLI0
+         FoafKNo/IGFzgLTbCRIZFuA4yYg5niocXiayrhfYCmdezi4PVi/GL83f/InVg4Q6zQ+6
+         84BP2Tt0W/2b2VSbPP7skzOQmBJ0qm0s/HyVFZbVnOMnrRmpMQBzdvSDQrXyqxwTFkcI
+         PssuoFHCjOQ9rq+zjfY/Y9P8jbjHZek2KSJhR3NcwzAR+jLduat9gqu9FMRb85HzYxC0
+         R/Dw==
+X-Forwarded-Encrypted: i=1; AL+hErHTXNrDJuucN/p7fjvWOtLmZBGHf8/cWfoIyqQ/gV4zIke4kKGE5Vt/jd4/9U5NsMnEZgoOnsPP6g==@lists.yoctoproject.org
+X-Gm-Message-State: AB4q+uGugJJM/Bj7y9zMg1+fo9b/Zado7M4ZmtAQv6w6O9huYPjqmztu
+	feTkgN1qYK+CEjNVjrvH9cimpDXKXm0Prs/yCIbwS4YyorxATKPMbY8UnLLL6RMvVmv4TPBsNbo
+	nDg17XkrgSSNMza3a800/fxDEU3NyatAHJ5xMC5hN
+X-Gm-Gg: AZFdTZcYKg24VaSmoe6zc73dV62ZacmjEbGkYECN6vsY/SnvqpeeM4nNfcyrKWkJUXT
+	uA4aJnGUI8QhS5qp9vBFn+NYVU/cD2AY9NvIU/GdxeTpxZ0Dq0I3gcM3nBIIyO6SP47A77/HWRA
+	RQVNF3qtortmSVbPyO5OLmj8Ap0ox2yUujHumtj/j42BBKLEW3DOWBpB3t891kpbXcZ+pzBCagV
+	T9UN2uT586FiM/iF5PWp+2YbmkYuJNRJXN6JLdR6jYx3pdQPNm3zfkOyVGxfrv61XpRgScU9rhZ
+	adv4nNCRINod1+xQLQJQ+DXfulbrq9D0Yplx6PuXOgpsHDpOP5wDhcCbIWxDRek8+ofI0ZaIp61
+	WDf2VUUequ5GleDH+GJrUVxmOF/z5ybtVakPxfREuHPjaIWDwDLtVbZCqyg==
+X-Received: by 2002:a05:6214:468e:b0:924:543b:9c7a with SMTP id
+ 6a1803df08f44-924543b9c9cmr103446156d6.56.1797600687239; Fri, 18 Dec 2026
+ 05:31:27 -0800 (PST)
 MIME-Version: 1.0
 References: <CAHh=Yk8cN8h6T5evkmzvPS-LB=-o18F2eK+Dr-hWuyq7_HOJKQ@mail.gmail.com>
  <0B9D9507-FEF6-41F9-BD96-6E7A44A579F3@arm.com> <CANNYZj-HfhFrHmkPCtatGqTPoXeEEYN1GEXO=d2fWX0K7vriXA@mail.gmail.com>
  <CAHh=Yk_3Abc7BvgnErBsPACc0fA0oU6LmMkRV-9VyBHTYbUk0w@mail.gmail.com>
 In-Reply-To: <CAHh=Yk_3Abc7BvgnErBsPACc0fA0oU6LmMkRV-9VyBHTYbUk0w@mail.gmail.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Fri, 18 Dec 2026 11:47:03 +0100
-X-Gm-Features: Aa3M54rCHqITFlIxIQC6xkOxaXBWE4K6x4BhuLTORnmHChy1IY_ZhBp4B3nNfW0
-Message-ID: <CANNYZj-_XNLNJabEcR1mFy-_Ezv+kXptX7uAqLaKUm=MDigSfw@mail.gmail.com>
-Subject: Re: [meta-arm] [RFC] edk2-firmware: generic EDK2 UEFI firmware
- support in oe-core
-To: Nylon Chen <nylon.chen@sifive.com>
-Cc: ross.burton@arm.com, 
+From: Jon Mason <jdmason@kudzu.us>
+Date: Fri, 18 Dec 2026 08:31:15 -0500
+X-Gm-Features: Aa3M54q7N1xWdI6amt9xJizCT1XnDMJviaxssuDXk1bOXJdIk7tdldWawkeAswM
+Message-ID: <CAPoiz9wLFbOrshZShaqvjrF=RON1ciFX+6c=89ao6NOVENc=zA@mail.gmail.com>
+Subject: Re: [OE-core] [meta-arm] [RFC] edk2-firmware: generic EDK2 UEFI
+ firmware support in oe-core
+To: nylon.chen@sifive.com
+Cc: Alexander Kanavin <alex.kanavin@gmail.com>, ross.burton@arm.com, 
 	"openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, Zong Li <zong.li@sifive.com>, 
 	Greentime Hu <greentime.hu@sifive.com>, 
 	"meta-arm@lists.yoctoproject.org" <meta-arm@lists.yoctoproject.org>, 
 	Michelangelo De Simone <michelangelo.desimone@sifive.com>, Jose Quaresma <quaresma.jose@gmail.com>, 
 	Nick Hu <nick.hu@sifive.com>, Alex Lin <alex.lin@sifive.com>
-Content-Type: multipart/alternative; boundary="00000000000026f6f80662e63b17"
-List-Id: <meta-arm.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 10:47:21 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7251
-
---00000000000026f6f80662e63b17
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+List-Id: <meta-arm.lists.yoctoproject.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Fri, 18 Dec 2026 13:31:35 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7252
 
-On Fri, 18 Dec 2026 at 04:38, Nylon Chen <nylon.chen@sifive.com> wrote:
-
+On Fri, Dec 18, 2026 at 2:29=E2=80=AFAM Nylon Chen via openembedded-core
+<nylon.chen=3Dsifive.com@lists.openembedded.org> wrote:
+>
+> Hi Ross and Alex,
+>
+> Thanks, this is helpful. I agree that avoiding separate, overlapping
+> EDK2 recipe implementations in oe-core and meta-arm is a worthwhile
+> goal.
+>
 > My current preference is to generalize and rename oe-core's existing
 > ovmf recipe into a shared EDK2 firmware recipe, with OVMF as one of
 > its firmware targets. To avoid disrupting existing users of ovmf,
@@ -101,107 +106,93 @@ On Fri, 18 Dec 2026 at 04:38, Nylon Chen <nylon.chen@sifive.com> wrote:
 > existing OVMF use cases, with any compatibility mechanism clearly
 > marked for later deprecation?
 >
-
-Preserving existing features, use cases and tests should absolutely be a
-goal, but adding a deprecation time window and backwards compatibility code
-paths maybe should not. I would rather have clear, sensible, helpful error
-messages, and a well written entry in the yocto migration guide.
-
-I am also considering a separate edk2-basetools-native recipe tied to
+> I am also considering a separate edk2-basetools-native recipe tied to
 > the same EDK2 revision. Since this is still a design choice, would you
 > recommend including it in the first series or keeping it for a
 > follow-up?
+
+I'd like to have it in the initial series
+
 >
-
-If possible, I would prefer to have one recipe per upstream codebase to be
-honest, with a native BBCLASSEXTEND for native binaries. Splitting the same
-codebase in several recipes is adding complexity and maintenance overhead.
-We only do it when building the full set of sources is too heavy, and most
-users need only a small subset which can be compiled quickly (e.g. clang
-project is split that way, and mesa, parts of which depend on clang), or to
-break up circular build dependencies.
-
-I do not yet have a firm proposal for edk2-platforms. Our QEMU tests
+> I do not yet have a firm proposal for edk2-platforms. Our QEMU tests
 > for Arm virt and RISC-V virt used the main edk2 repository alone, so I
 > would prefer to keep the initial series limited to these targets and
 > avoid making edk2-platforms a mandatory dependency. If a concrete
 > target requires it, we can address the platform revision and layer
 > ownership in a follow-up series.
->
+
+edk2-platforms is 100% necessary to be actually useful on real and
+semi-real (FVP, and QEMU non-virt) hardware.  Take a look at
+Platform/Qemu (https://github.com/tianocore/edk2-platforms/tree/master/Plat=
+form/Qemu)
+I think it is very necessary to be in the initial series.
+Also, it is going to be a huge pain.  There are no tagged releases of
+edk2-platforms.  So, it's really an educated guess of what it probably
+is, then verifying it works on all the relevant platforms.  After
+being set in the recipe, the individual platforms can set it to the
+SHA they have verified works.
+
 > Would this overall scope work for the first patch series, or would you
 > prefer any of these split out?
+
+My very humble request is to be able to wholly replace what we have in
+meta-arm with whatever will be in oe-core.  Otherwise, we'll be broken
+and have to implement some hacky half-measure until it all gets in.
+
+I'm happy to help with this overall effort.  Whether that be
+submitting what we have in meta-arm to oe-core and then you doing
+follow-on patches to get it working for risc-v (and possibly x86), or
+having you do it from scratch and having me test it to verify it works
+on our CI.
+
+Finally, in doing this work, are you volunteering to be maintainer of
+edk2 in YP/OE?
+
+Thanks,
+Jon
+
+
+> Best regards,
+> Nylon
 >
-
-What you should also think about right now, is how all this is going to be
-tested, so it doesn't regress. Yocto has only one runtime testing
-environment: qemu virtual machine. So ideally you should be extending or
-adjusting existing tests, for existing ovmf tests you can grep (for ovmf)
-and study test cases in meta/lib/oeqa/selftest/cases/:
-
-meta/lib/oeqa/selftest/cases/efibootpartition.py
-meta/lib/oeqa/selftest/cases/uki.py
-meta/lib/oeqa/selftest/cases/wic.py
-
-Also qemu itself is a big project, and no one here knows it fully. There
-might be useful features in it that should be enabled.
-
-Alex
-
---00000000000026f6f80662e63b17
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Fri, 18 Dec 2026 at 04:38, Nylon Chen =
-&lt;<a href=3D"mailto:nylon.chen@sifive.com">nylon.chen@sifive.com</a>&gt; =
-wrote:</div><div class=3D"gmail_quote gmail_quote_container"><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
- rgb(204,204,204);padding-left:1ex">
-My current preference is to generalize and rename oe-core&#39;s existing<br=
+> Alexander Kanavin <alex.kanavin@gmail.com> =E6=96=BC 2026=E5=B9=B412=E6=
+=9C=8817=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=887:51=E5=AF=AB=E9=81=
+=93=EF=BC=9A
+> >
+> > On Thu, 17 Dec 2026 at 12:48, Ross Burton via meta-arm <ross.burton=3Da=
+rm.com@lists.yoctoproject.org> wrote:
+> >>
+> >> Absolutely it should. It=E2=80=99s bothered me for a long time that oe=
+-core has ovmf and meta-arm has edk2-firmware.  There=E2=80=99s a lot of du=
+plication going on here.
+> >>
+> >> I think a new edk2 recipe that is flexible enough to be bbappended wit=
+h the right machine-specific configuration is the way forwards: qemux86-64 =
+in oe-core can build omvf and the shell, and meta-arm-bsp can append it to =
+do the right configuration (and probably add more patches as needed).
+> >>
+> >> edk2-platforms would probably need to be part of core also as otherwis=
+e there will be lots of copies, but I can see this being more complex: it d=
+oesn=E2=80=99t make releases and different platforms may require different =
+revisions or branches.
+> >>
+> >> This is party why the meta-arm recipe is so ugly in places, and why I=
+=E2=80=99ve been holding off merging it into core=E2=80=A6
+> >
+> >
+> > I was going to say something similar: the ovmf recipe in oe-core seems =
+x86/qemu specific, and perhaps the right way forward is to generalize/renam=
+e it to be shared across platforms?
+> >
+> > Alex
 >
-ovmf recipe into a shared EDK2 firmware recipe, with OVMF as one of<br>
-its firmware targets. To avoid disrupting existing users of ovmf,<br>
-would it make sense for v1 to include a migration path that preserves<br>
-existing OVMF use cases, with any compatibility mechanism clearly<br>
-marked for later deprecation?<br></blockquote><div><br></div><div>Preservin=
-g existing features, use cases and tests should absolutely be a goal, but a=
-dding a deprecation time window and backwards compatibility code paths mayb=
-e should not. I would rather have clear, sensible, helpful error messages, =
-and a well written entry in the yocto migration guide.=C2=A0</div><div><br>=
-</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
-order-left:1px solid rgb(204,204,204);padding-left:1ex">
-I am also considering a separate edk2-basetools-native recipe tied to<br>
-the same EDK2 revision. Since this is still a design choice, would you<br>
-recommend including it in the first series or keeping it for a<br>
-follow-up?<br></blockquote><div><br></div><div>If possible, I would prefer =
-to have one recipe per upstream codebase to be honest, with a native BBCLAS=
-SEXTEND for native binaries. Splitting the same codebase in several recipes=
- is adding complexity and maintenance overhead. We only do it when building=
- the full set of sources is too heavy, and most users need only a small sub=
-set which can be compiled quickly (e.g. clang project is split that way, an=
-d mesa, parts of which depend on clang), or to break up circular build depe=
-ndencies.</div><div><br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
-1ex">
-I do not yet have a firm proposal for edk2-platforms. Our QEMU tests<br>
-for Arm virt and RISC-V virt used the main edk2 repository alone, so I<br>
-would prefer to keep the initial series limited to these targets and<br>
-avoid making edk2-platforms a mandatory dependency. If a concrete<br>
-target requires it, we can address the platform revision and layer<br>
-ownership in a follow-up series.<br>
-<br>
-Would this overall scope work for the first patch series, or would you<br>
-prefer any of these split out?<br></blockquote><div><br></div>What you shou=
-ld also think about right now, is how all this is going to be tested, so it=
- doesn&#39;t regress. Yocto has only one runtime testing environment: qemu =
-virtual machine. So ideally you should be extending or adjusting existing t=
-ests, for existing ovmf tests you can grep (for ovmf) and study test cases =
-in meta/lib/oeqa/selftest/cases/:</div><div class=3D"gmail_quote gmail_quot=
-e_container"><br></div><div class=3D"gmail_quote gmail_quote_container">met=
-a/lib/oeqa/selftest/cases/efibootpartition.py<br>meta/lib/oeqa/selftest/cas=
-es/uki.py<br>meta/lib/oeqa/selftest/cases/wic.py<br><br></div><div class=3D=
-"gmail_quote gmail_quote_container">Also qemu itself is a big project, and =
-no one here knows it fully. There might be useful features in it that shoul=
-d be enabled.</div><div class=3D"gmail_quote gmail_quote_container"><br></d=
-iv><div class=3D"gmail_quote gmail_quote_container">Alex</div></div>
-
---00000000000026f6f80662e63b17--
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#253262): https://lists.openembedded.org/g/openembedde=
+d-core/message/253262
+> Mute This Topic: https://lists.openembedded.org/mt/122806821/3616920
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [jd=
+mason@kudzu.us]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
