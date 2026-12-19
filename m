@@ -1,318 +1,154 @@
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.18446.1797699688932106334
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18751.1797701616056376095
  for <meta-arm@lists.yoctoproject.org>;
- Sat, 19 Dec 2026 09:01:29 -0800
+ Sat, 19 Dec 2026 09:33:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xtZXyKz2;
- spf=pass (domain: gmail.com, ip: 74.125.224.51, mailfrom: raj.khem@gmail.com)
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-680b0717952so2934524d50.0
-        for <meta-arm@lists.yoctoproject.org>; Sat, 19 Dec 2026 09:01:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797699688; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ONkm3YMeinyJCMVCYfxSakNF4zAHcJvTkX4Nwik6CJ77p9+vnZdAaDFR0/1DgjfIBv
-         ORfTtK+C3IZjzHsKlBQOFVEASUyQxyfYfir+wSvF9QVfcIa3OSoolAroq+bXx68FFXBY
-         o76koRxoVOh4QRHT5QhNjXB6gsdc02K2q31de3nQmmKljjvWKfNmZsHa84tF5wjsEFHQ
-         yUSJ9zoTR7E/tN4f8I40zhK08P7xJQfflzBqMKPqFG1xA1MswsLN3f+7EQg4PhCDdOTV
-         4jrHFopsnCa4kB1DZSAXj7EZAfUn6r6qd5I2lqsCZzrnjq614qW5L+TIr1ro6TLe2BNr
-         2+aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=LRzLaK5sgQpZy+FiJVbxM7LsaOdOk+44ejzY188p7Fs=;
-        fh=w6kkn5GRDx8pTQxVHsqlV3LLXzRjmR9U9/qFe0DCEv0=;
-        b=EKnWfSLbTC8uoxmRZUGEfFOzORkIVx/fWgtCHNloibNJnWMVRTLfyJ4GgXKHOhMXgB
-         VjJGBVfvIFL+DDWzhDHtyViUKHdMj+O9xeY++c7ZH+kJAY0Pqjj2+YLT8eS6mfcQQvhk
-         b4EYAzpD+e8JEztiFcCMlLpLuIFG4PNMr/erFcl0IUxhB17fhBsWWGf4G3Rk1agTZGWP
-         QRr2AvMXfQy6lbrk68zx+w7w6DiVZoqG/KD1mc6usui+wPcODKZzyBPPy5syEmVyKmVX
-         lpaLMYZlA/3BFmA7ltZ6DAjE3jTcFG96XeKikfTReB5DGSNnv2x9KP12rF6i7/Us2mkp
-         yPPg==;
-        darn=lists.yoctoproject.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=f95vmoaK;
+ spf=pass (domain: gmail.com, ip: 74.125.82.54, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2375059c88.0
+        for <meta-arm@lists.yoctoproject.org>; Sat, 19 Dec 2026 09:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797699688; x=1798304488; darn=lists.yoctoproject.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LRzLaK5sgQpZy+FiJVbxM7LsaOdOk+44ejzY188p7Fs=;
-        b=xtZXyKz2LT2ZvzPDNJnjQBWZQX552K4y3EkFRcpR8f6Op0fYKLD26S9SHTBg8cY8p1
-         XzeqQFkHg838MG0OM5rGGKicBjG2XftNCL0J3Kc+BgiUbYxbsB/Eq/VU0wP1QsciTs1B
-         YXyMmzPH9XlkcbO+0Jehnssz4078CPvoPTv122Bu5QVHQ2cECW/XS7hBEaJLtpnP1KUO
-         K4jhXC9WRAK0NUzneX9HFnlA7VezRcRKijznCToETzeG3ZuuaJUhqpw1xaua47z3M6sZ
-         jH1FhT4Qyj1JMS1R1S0vMgVjTRntJB/CMsCKQzvK3B5f4/sPl7SkOytasn2DIRBmqOhD
-         3JWQ==
+        d=gmail.com; s=20260707; t=1797701615; x=1798306415; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f+Pn4A5/c1U4lCQtfrpXOQdVDEvDc/YAEg2lZEphfRQ=;
+        b=f95vmoaK9QxiJ2eNyaDjUzu6rP33DUqmYNoHLu82V5jO5f48CBCd9lqFJPmumNvs1+
+         +jOZ3yGgNDoGey5nsMd8dz8ltqEoS1ipnR96VWEgHekM07e3bV4HAobt6zL3gEql6eO0
+         OkxOotZhrq9swpQDO0A2UJ1uwWffRIy0l+Ez/CqHtnUnvjzz9qIMn303bUlcltH1GG20
+         0DE+uxjGIT1h4qFIBj+SgW659pGtydMISF+XSAmJAaweRUzIKe73NQ4CnqmKOUSHTEUQ
+         /8TPrffiMeshBA2RFOkMKTiK/S/K3wswF39fdPyjgvY+FSuqdj5iNR5qw1RahGyKICIZ
+         dAQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797699688; x=1798304488;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LRzLaK5sgQpZy+FiJVbxM7LsaOdOk+44ejzY188p7Fs=;
-        b=fGiR3Xhsnl4WttJWWwubdppQ4H+JzK0uT0NMGfxYz57dsaZSgj+VkSz0m7u8aaiDX/
-         tOrGcZFodpB2Nj8XngjYVZftp/w+8LwFiEpxD0mNQVHHFVdC/wMEVvnFyhVWJFdWhA6U
-         9ffUIzL/6cpsjNEQ2AHrjBMjlyfwF0PEz+V6B8n8JGLiD1WDV+ADf3oPR+c7qqdBAaeM
-         bjkHx7CPfj6qsyKmcXEgSi3Tg9sjq+NDQX265A7GS8CspgFY4g/81+Ib4IdPiJm8945b
-         C66nZACykFZM45zF9MJ2MIv2daxOC9xW7rtpzPt9T80NBZEmw/7da3zakHdCUT/EScAt
-         ZJVA==
-X-Forwarded-Encrypted: i=1; AL+hErHrvVvtlwkPWU0UvqrtbOKziI4SUbjXfQspdq93lo+Yk9hgxIycfWKe/ooyzHcaDGxCtBWV4E2SZw==@lists.yoctoproject.org
-X-Gm-Message-State: AB4q+uGchxznkunfBjpyEL4Oet2BBsYT8215HX6m4qw49q48nVniWJrn
-	ehMZp0+Kn5+arLxuU7TyTINAw7/3d0krG8Zp257i2C0rEHGouvx4z6kiX5g0AFk5fMCkYFGz02P
-	dXKnzj9WPA1Tlv2vBluX6Yotg0MCxC3Q=
-X-Gm-Gg: AZFdTZd0iSN5TMF4whGFrI2ZSVs1cGZKgzrcAsGXwH4/9bsyyJbVSeuAV7pgPKGMaHw
-	6W0hSNXhIPW0M7Q/mP8yO7ePQW3GE95uHFZxAB7vIqTRXKhN8JDbX1ZNd748DZK/WSML9Pqj94i
-	EBF+JPV9b0M927cjLUfPjyHnZwKJR7cy/opDblmTSyPe9UPpjwhGXSOgCUK6t1DdzX+5Ljv6de2
-	o/WoHqfQTPvQ0najpgOe6L0I7MocWkomSMncZ7Dn6zNlEozx4W6OsXBxrOg3AeMW4pYKfo1odq1
-	aj54JkxQAkRgmvXZGtjPvo7CAo2W/5sQzgvGWCobOz+Cuy3+9tF9uziz5bBUkoSr1OYQzPXdCt2
-	GI0XdUhxYCoWCQ8EMrBQgcfddRmmkBreuRtmv3Z6rBa1J0Ox1mOFjpaRYjtYBKh9iSSQEw6dmW9
-	hOVFdZTk83n2ox3COnoR2Bh/Ir7KcNBDI7KViCoyfpNTksfuLrQch1MdapCQLiD9EzZB8cciucs
-	sbiQGYDfePjopjnLAaYAaDrDWBR36YVBtV3M6U1wfaAEPw8hb+dflTTlCQROnUDhOguImYvt7CH
-	oDL5FD43D9cQKpmLlK1F8uojorMDhDQb9hAzklW3bdWD52xKIQYWCjuLRPJ8b+vdsghDTNdJ61O
-	tRg2la9Fz2sMw/L6AmeyoplWHVQFfX31AqWbPa2jSHxCL
-X-Received: by 2002:a05:690e:4399:b0:680:47e1:3257 with SMTP id
- 956f58d0204a3-681d9f577d8mr320666d50.143.1797699688108; Sat, 19 Dec 2026
- 09:01:28 -0800 (PST)
-MIME-Version: 1.0
-References: <20261217095511.909837-1-nylon.chen@sifive.com>
- <ayPS_8ssrqPQLAio@nuoska> <CAHh=Yk-WSCvbBz0eu0Oczk0ZaSSpZTGqymtjbXwdWvNXuxTEXQ@mail.gmail.com>
- <18F24B6A6F4E5ADB.1106168@lists.openembedded.org> <ayTwFRw-eMmllIkv@nuoska>
- <CAPoiz9zGeWkZHrHZ1Bn5=kESymGa9NYMwgeEknQJr1BxxcGuOw@mail.gmail.com> <4300c5e54f42ef4320712af55661e2e74485af06.camel@linuxfoundation.org>
-In-Reply-To: <4300c5e54f42ef4320712af55661e2e74485af06.camel@linuxfoundation.org>
+        d=1e100.net; s=20260707; t=1797701615; x=1798306415;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f+Pn4A5/c1U4lCQtfrpXOQdVDEvDc/YAEg2lZEphfRQ=;
+        b=r+WCHDvsrSYKC79BdahqEEKn/gza3RyIRhS/9xV42759YEHSv4Q4Nl8mxqHX1/F5Dh
+         6gbZWToAxzkkCOSafDrYV6S8AM40DH4FzZuNbh6D9lAG8ZJ3w0A4ztig8R4RpAdLEqwp
+         OwQb9YN8Azv7soJMqW0d82dzZrQfNwZdgVl1IRlEc4RzT3Ge/1WlN9MFJzi013NRACsw
+         aa9vUnN7PjuoMZ44576oeFurznM7odIKvCpvmW2fEFzI6EYBB16gX3uMgi1iDaWw2KQV
+         h3q+8hLE6m2mjmLzW1HkbIWjo9zPzjDdUS1w9CTkkusG2n5TN4udjtgBfw1q+F3SG5z7
+         wZ8g==
+X-Forwarded-Encrypted: i=1; AL+hErEC1fwDyD6R2qG7Zyxl3A2vw/hNyetNMZuN87soQmqD36gazjjDrmlP22i1evH+ssiiGU28sYluxQ==@lists.yoctoproject.org
+X-Gm-Message-State: AB4q+uF9bnjyWCtFEql3IlJjY5NmUx+9GeAmmurJT7Xs5NW+D0VzbQTA
+	hlYIaUxHaL5NdUYjCwS334HeFjSsqLfjX65j0O5NIWkPXSj27RD88COh
+X-Gm-Gg: AZFdTZet3qjVfo1wFvDLJuSdB9XXhtrGlNK68CAq9pSAYp3vPr48kjuzvqLPLK2dBvO
+	hHg7hWugrtcNN28dCRTPNwMGnwtJT39ODKjG8zQw5T7K49oZwaIRobzwp+DkTx33YC5kSk3EaLr
+	PFyoanNfHX0iwj2lQQM2FLUpdfwEw9ex9j/MtBTV9UDFTOHVUhO0k3+Kugw1Mqyp8OIh1f30OKH
+	LoQIzNwqa2usGCxmzlNPtejJu7gRawu5hHx5QE877GbYMtTa3PjAum7o82XckKwnJ3MTlk1EWW6
+	0qWclAWXrfqvSLfv+SZghf9FrkCwUb4HhOK79xZT4LQVr+G41Q5YNaGKNwbQ9BqMzN2ltwsZtO1
+	ifRTr8aL0bIxjle+uckKhQ4eGvXh5Owc3/2ha13KE7lrAv5oWb5L9sZ99PrGtBugBs/sDiZlp8b
+	RzrYZZAUkb7l6Ui2pC6psjiMstxPYVhvjpIt1CVz9GrioxRafjqS+MN81dWOnRHjmWaGnQr6umO
+	jnZvfzChpnVh2i3LDlh9tYG6vwrA8OG8RNO/sC+x5XG8tjofpMTGFwEPuapmP0A9r1Uqc6Z/6Vp
+	nlK+jG3zRBvUnYZaIl0riK0IgM7dbniJtGl1ak/7M/pyWPCND4TYfC5hYTCwu7GhXGbZ0vUab6S
+	Sq+w9id4OjL6f3bV9gMaWlPSHkrHm6+wlRl54VkBqO//PODS6hvDsSWPGAXNm/xxcJibQTgI69L
+	fxfkhf94FrlC31yiBILy5UoXrt4sL5trCKuzNYieVQmUyXxcfQBqLY7ZIqFp2Y92J07cVogjunG
+	4YZaJ140aYRziFn0bBqYo5nfXySrvNbDt/lF1ej4dpOW1KApDFmwH7au2ZFXtuc8cl5/asGJoQL
+	k1wImc0W2enES/XBy82uQzJVeA==
+X-Received: by 2002:a05:701a:cb8b:20b0:144:fdf0:9d91 with SMTP id a92af1059eb24-1c1c351c41dmr1804767c88.24.1797701615276;
+        Sat, 19 Dec 2026 09:33:35 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm7510129c88.15.2026.12.19.09.33.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 09:33:34 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
-Date: Sat, 19 Dec 2026 09:01:16 -0800
-X-Gm-Features: Aa3M54pJ9uJ17lY1uPMtXw5vMM91ErRc1RybrrcrF8rvmPhD4uFGj2aoR7W80Vg
-Message-ID: <CAMKF1spdqhw49rdTSfiDxZppR1i-PCnnnxQMZi+73weravRFGQ@mail.gmail.com>
-Subject: Re: [meta-arm] [OE-core] [RFC PATCH 0/4] Move generic OP-TEE recipes
- from meta-arm to oe-core
-To: Richard Purdie <richard.purdie@linuxfoundation.org>
-Cc: Jon Mason <jdmason@kudzu.us>, Mikko Rapeli <mikko.rapeli@linaro.org>, 
-	Nylon Chen <nylon.chen@sifive.com>, 
-	Patches and discussions about the oe-core layer <openembedded-core@lists.openembedded.org>, 
-	Thomas Perrot <thomas.perrot@bootlin.com>, Ross Burton <ross.burton@arm.com>, 
-	Jose Quaresma <quaresma.jose@gmail.com>, meta-arm@lists.yoctoproject.org, 
-	peter.lin@sifive.com, zong.li@sifive.com, greentime.hu@sifive.com, 
-	michelangelo.desimone@sifive.com
-Content-Type: multipart/alternative; boundary="0000000000005296190662ff9340"
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Cc: nylon.chen@sifive.com,
+	thomas.perrot@bootlin.com,
+	ross.burton@arm.com,
+	quaresma.jose@gmail.com,
+	meta-arm@lists.yoctoproject.org,
+	peter.lin@sifive.com,
+	zong.li@sifive.com,
+	greentime.hu@sifive.com,
+	michelangelo.desimone@sifive.com,
+	mikko.rapeli@linaro.org,
+	jon.mason@arm.com
+Subject: Re: [RFC PATCH 0/4] Move generic OP-TEE recipes from meta-arm to oe-core
+Date: Sat, 19 Dec 2026 09:33:32 -0800
+Message-ID: <20261219173332.504469-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217095511.909837-1-nylon.chen@sifive.com>
+References: <20261217095511.909837-1-nylon.chen@sifive.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <meta-arm.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Sat, 19 Dec 2026 17:01:38 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7262
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Sat, 19 Dec 2026 17:33:38 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7263
+Content-Type: text/plain; charset="utf-8"
 
---0000000000005296190662ff9340
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi Nylon,
 
-Maybe we can also explore turning qemuriscv64 to use optee flow by default
-as an alternative
+Thanks for picking this up. I'm in favour of having these in core. Some
+things for v2, on top of what's already in the thread:
 
-On Fri, Dec 18, 2026, 7:19=E2=80=AFAM Richard Purdie <
-richard.purdie@linuxfoundation.org> wrote:
+Series-wide
 
-> On Fri, 2026-12-18 at 08:50 -0500, Jon Mason via meta-arm wrote:
-> > On Fri, Dec 18, 2026 at 3:34=E2=80=AFAM Mikko Rapeli via openembedded-c=
-ore
-> > <mikko.rapeli=3Dlinaro.org@lists.openembedded.org> wrote:
-> > >
-> > > Hi,
-> > >
-> > > On Fri, Dec 18, 2026 at 10:21:57AM +0200, Mikko Rapeli via
-> openembedded-core wrote:
-> > > > On Fri, Dec 18, 2026 at 10:19:47AM +0800, Nylon Chen wrote:
-> > > > > Hi Mikko,
-> > > > > Thanks for the detailed suggestions. I agree these are valuable,
-> and I
-> > > > > would like to keep them out of the current series so that v2 revi=
-ew
-> > > > > can stay focused on the restructuring Jose asked for.
-> > > > > My proposal is to handle them as follow-up series after v2 lands:
-> > > > >
-> > > > > - Series A: porting the oeqa runtime wrapper for optee-test, plus=
- a
-> > > > > selftest that builds the same configuration as qemuarm64-securebo=
-ot
-> > > > > and runs optee-test via oeqa on qemuarm64 (with other architectur=
-es
-> > > > > able to follow the same pattern).
-> > > > >
-> > > > > - Series B: the optee-ftpm recipe and its matching oeqa runtime
-> test.
-> > > > > Would this work for you? I would also appreciate the meta-arm
-> > > > > maintainers' view on the maintenance burden of this build and tes=
-t
-> > > > > setup, as it will help shape Series A and B.
-> > > >
-> > > > Sure, these are ok for me. But I have gotten the impression that
-> > > > recipes can only be added to oe-core if they are covered by active
-> > > > build configurations with tests. I guess Richard decides on this.
-> > > > Maybe this could also be codified in oe-core README.md.
-> > > >
-> > > > Options are to include OP-TEE in default build configs for qemu
-> machines,
-> > > > maybe not such a good idea, or to separate the config and tests int=
-o
-> a selftest,
-> > > > though usually these are for bbclasses. Maybe this is an exception
-> since the recipe
-> > > > and its tests span from boot firmware to kernel and userspace and
-> all of these need
-> > > > to work together.
-> > >
-> > > Or another idea could be to provide qemuarm64-secureboot type machine
-> configuration
-> > > with OP-TEE in meta-yocto with tests to match the full stack.
-> > >
-> > > For genericarm64 machine in meta-yocto, we have already enabled OP-TE=
-E
-> and RPMB support in
-> > > linux-yocto kernel config but the oe-core/meta-yocto builds and image=
-s
-> are missing
-> > > optee-client and optee-test and the oeqa runtime tests to verify the
-> stack. And major
-> > > limitation is that genericarm64 does not build the boot firmware. Tha=
-t
-> is supposed to
-> > > be on HW already, possibly with OP-TEE. And sadly OP-TEE tests are
-> very specific
-> > > the exact version version of OP-TEE in firmware so it's hard to get
-> tests passing
-> > > on different versions of OP-TEE in firmware of various boards.
-> >
-> > Even worse, no one is actively running them as a part of CI because
-> > they take anywhere from 30 mins to 2 hours, depending on the (virtual)
-> > platform.
-> >
-> > Putting qemuarm64-secureboot in meta-yocto (or really anywhere outside
-> > of meta-arm) is going to be painful because that will require
-> > including meta-arm for Trusted Firmware A, and I think this would be a
-> > deal breaker for RP (but I'll let him say that).  Really, anything Arm
-> > is going to need tf-a.
->
-> I'd be reluctant to have meta-yocto require meta-arm, that seems more
-> of a clear sign some pieces should be in core.
->
-> > Would the AB be free to do occasional runs of optee tests if it were
-> added?
->
-> 30 mins of tests is probably ok, we have other ptests which probably take
-> longer?
->
-> Cheers,
->
-> Richard
->
+- Please base the copy on current meta-arm master, not 79040a256b.
+  meta-arm has since converted the flags to booleans (2de176a1,
+  5a86e45b). With current bitbake, LDFLAGS[unexport] = "1" and friends
+  in optee-os.inc raise a BoolValueError, so optee-os and everything
+  that depends on the TA devkit fails to parse its tasks. Your test
+  baseline (6964d42bb) predates that bitbake change.
+- While both layers carry optee-*_4.11.0, meta-arm's copies and .inc
+  files win, so none of the oe-core changes (RISC-V included) take
+  effect in a build that has meta-arm. qemuriscv64 with meta-arm present
+  gets meta-arm's optee.inc, which has no riscv mapping. Sending the
+  meta-arm removal alongside v2, so both land in the same cycle, would
+  avoid that window. The cover letter should spell this out.
+- You offered to maintain these. Please put your name in maintainers.inc
+  instead of Unassigned.
+- Has this been built with TOOLCHAIN = "clang"? clang/lld are in core
+  now, so the toolchain-clang overrides are live.
 
---0000000000005296190662ff9340
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+1/4 optee-os
 
-<div dir=3D"auto">Maybe we can also explore turning qemuriscv64 to use opte=
-e flow by default as an alternative=C2=A0</div><br><div class=3D"gmail_quot=
-e gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Dec =
-18, 2026, 7:19=E2=80=AFAM Richard Purdie &lt;<a href=3D"mailto:richard.purd=
-ie@linuxfoundation.org">richard.purdie@linuxfoundation.org</a>&gt; wrote:<b=
-r></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex=
-;border-left:1px solid rgb(204,204,204);padding-left:1ex">On Fri, 2026-12-1=
-8 at 08:50 -0500, Jon Mason via meta-arm wrote:<br>
-&gt; On Fri, Dec 18, 2026 at 3:34=E2=80=AFAM Mikko Rapeli via openembedded-=
-core<br>
-&gt; &lt;mikko.rapeli=3D<a href=3D"mailto:linaro.org@lists.openembedded.org=
-" target=3D"_blank" rel=3D"noreferrer">linaro.org@lists.openembedded.org</a=
->&gt; wrote:<br>
-&gt; &gt; <br>
-&gt; &gt; Hi,<br>
-&gt; &gt; <br>
-&gt; &gt; On Fri, Dec 18, 2026 at 10:21:57AM +0200, Mikko Rapeli via openem=
-bedded-core wrote:<br>
-&gt; &gt; &gt; On Fri, Dec 18, 2026 at 10:19:47AM +0800, Nylon Chen wrote:<=
-br>
-&gt; &gt; &gt; &gt; Hi Mikko,<br>
-&gt; &gt; &gt; &gt; Thanks for the detailed suggestions. I agree these are =
-valuable, and I<br>
-&gt; &gt; &gt; &gt; would like to keep them out of the current series so th=
-at v2 review<br>
-&gt; &gt; &gt; &gt; can stay focused on the restructuring Jose asked for.<b=
-r>
-&gt; &gt; &gt; &gt; My proposal is to handle them as follow-up series after=
- v2 lands:<br>
-&gt; &gt; &gt; &gt; <br>
-&gt; &gt; &gt; &gt; - Series A: porting the oeqa runtime wrapper for optee-=
-test, plus a<br>
-&gt; &gt; &gt; &gt; selftest that builds the same configuration as qemuarm6=
-4-secureboot<br>
-&gt; &gt; &gt; &gt; and runs optee-test via oeqa on qemuarm64 (with other a=
-rchitectures<br>
-&gt; &gt; &gt; &gt; able to follow the same pattern).<br>
-&gt; &gt; &gt; &gt; <br>
-&gt; &gt; &gt; &gt; - Series B: the optee-ftpm recipe and its matching oeqa=
- runtime test.<br>
-&gt; &gt; &gt; &gt; Would this work for you? I would also appreciate the me=
-ta-arm<br>
-&gt; &gt; &gt; &gt; maintainers&#39; view on the maintenance burden of this=
- build and test<br>
-&gt; &gt; &gt; &gt; setup, as it will help shape Series A and B.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; Sure, these are ok for me. But I have gotten the impression =
-that<br>
-&gt; &gt; &gt; recipes can only be added to oe-core if they are covered by =
-active<br>
-&gt; &gt; &gt; build configurations with tests. I guess Richard decides on =
-this.<br>
-&gt; &gt; &gt; Maybe this could also be codified in oe-core README.md.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; Options are to include OP-TEE in default build configs for q=
-emu machines,<br>
-&gt; &gt; &gt; maybe not such a good idea, or to separate the config and te=
-sts into a selftest,<br>
-&gt; &gt; &gt; though usually these are for bbclasses. Maybe this is an exc=
-eption since the recipe<br>
-&gt; &gt; &gt; and its tests span from boot firmware to kernel and userspac=
-e and all of these need<br>
-&gt; &gt; &gt; to work together.<br>
-&gt; &gt; <br>
-&gt; &gt; Or another idea could be to provide qemuarm64-secureboot type mac=
-hine configuration<br>
-&gt; &gt; with OP-TEE in meta-yocto with tests to match the full stack.<br>
-&gt; &gt; <br>
-&gt; &gt; For genericarm64 machine in meta-yocto, we have already enabled O=
-P-TEE and RPMB support in<br>
-&gt; &gt; linux-yocto kernel config but the oe-core/meta-yocto builds and i=
-mages are missing<br>
-&gt; &gt; optee-client and optee-test and the oeqa runtime tests to verify =
-the stack. And major<br>
-&gt; &gt; limitation is that genericarm64 does not build the boot firmware.=
- That is supposed to<br>
-&gt; &gt; be on HW already, possibly with OP-TEE. And sadly OP-TEE tests ar=
-e very specific<br>
-&gt; &gt; the exact version version of OP-TEE in firmware so it&#39;s hard =
-to get tests passing<br>
-&gt; &gt; on different versions of OP-TEE in firmware of various boards.<br=
->
-&gt; <br>
-&gt; Even worse, no one is actively running them as a part of CI because<br=
->
-&gt; they take anywhere from 30 mins to 2 hours, depending on the (virtual)=
-<br>
-&gt; platform.<br>
-&gt; <br>
-&gt; Putting qemuarm64-secureboot in meta-yocto (or really anywhere outside=
-<br>
-&gt; of meta-arm) is going to be painful because that will require<br>
-&gt; including meta-arm for Trusted Firmware A, and I think this would be a=
-<br>
-&gt; deal breaker for RP (but I&#39;ll let him say that).=C2=A0 Really, any=
-thing Arm<br>
-&gt; is going to need tf-a.<br>
-<br>
-I&#39;d be reluctant to have meta-yocto require meta-arm, that seems more<b=
-r>
-of a clear sign some pieces should be in core.<br>
-<br>
-&gt; Would the AB be free to do occasional runs of optee tests if it were a=
-dded?<br>
-<br>
-30 mins of tests is probably ok, we have other ptests which probably take l=
-onger?<br>
-<br>
-Cheers,<br>
-<br>
-Richard<br>
-</blockquote></div>
+- genericarm64 is a meta-yocto machine, not a meta-arm one, and Mikko
+  already pointed out it enables OP-TEE in linux-yocto. Please keep its
+  COMPATIBLE_MACHINE/OPTEEMACHINE lines.
+- The commit message says BTI/PAuth is left out, but optee-os.inc keeps
+  the arm-branch-protection line (the cover letter says it's kept).
+  Please make them agree.
+- optee-os-tadevkit drops meta-arm's optee-spmc-test / CFG_SPMC_TESTS
+  block, which isn't mentioned anywhere. Make that its own commit with
+  the reason.
+- EXTRA_OEMAKE:append:riscv64 = " ARCH=riscv" sits in optee.inc, so it
+  reaches optee-test and optee-examples too. Its comment says optee_os
+  needs it; it belongs in optee-os.inc.
+- optee_os 4.11.0 no longer links clang's compiler-rt (3d5c2dd8), so
+  compiler-rt can go from DEPENDS:append:toolchain-clang. lld-native
+  stays.
+- Please say rv32 is not supported (no riscv32 mapping), and that the
+  qemuriscv64 tee.bin has no consumer yet: plat-virt runs OP-TEE as an
+  OpenSBI domain over MPXY/RPMI, and OP-TEE's own CI still uses a forked
+  OpenSBI for that. That part needs OpenSBI work upstream before oe-core
+  can boot it.
 
---0000000000005296190662ff9340--
+3/4 optee-test
+
+- -Wno-error=unterminated-string-initialization isn't needed for 4.11.0.
+  The upstream fix (758da3d) is in the 4.11.0 tag, and meta-arm's
+  optee-test_4.11.0.bb doesn't carry the flag. Please drop it.
+- run-ptest's awk loop never ends if xtest dies before printing the
+  result line, since getline at EOF leaves $0 unchanged. Fine to keep
+  verbatim now, but worth fixing with the oeqa wrapper series.
+
+4/4 optee-examples
+
+- optee-examples.inc assigns EXTRA_OEMAKE = "..." after require
+  optee.inc, which throws away COMPILER=${TOOLCHAIN} and the export
+  paths from optee.inc. With clang the examples then build differently
+  from optee-os and optee-test, and there's no lld-native dependency. A
+  += plus the clang DEPENDS in a follow-up commit would fix it (meta-arm
+  has the same issue).
+
+For the final version, the docs need updating too: ref-manual's
+UBOOT_FIT_TEE_IMAGE entry says optee-os comes from meta-arm, and the
+migration guide should list the moved recipes.
+
+Thanks,
+Khem
