@@ -1,57 +1,67 @@
-Received: from sender-pp-o92.zoho.in (sender-pp-o92.zoho.in [103.117.158.92])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.27249.1797743595734116356
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.16187.1798050161245792406
  for <meta-arm@lists.yoctoproject.org>;
- Sat, 19 Dec 2026 21:13:16 -0800
+ Wed, 23 Dec 2026 10:22:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: signature did not verify: crypto/rsa: verification error" header.i=@zohomail.in header.s=zoho header.b=OvLhye8a;
- spf=pass (domain: zohomail.in, ip: 103.117.158.92, mailfrom: saini.naveen@zohomail.in)
-ARC-Seal: i=1; a=rsa-sha256; t=1797743590; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=VNoBwDwlK/cYGr2rBc0RJNZBHPC3n4Az9NvWtI49UaztkdwZlgsVgrAqTyEkG+L9GZN8wTLKBHU+OPg/488ySG06Vq1c6VcsUau8oIHqJug8E/1zyNByJwnSJgNKZq+zURn/nCZhMd/9RUYsTPm97SjLrDaKBt6ZRzuX8nwXwwg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797743590; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=O3pMHHimYLuNC10Tv6GU9CmATcnJZcyowzMnn0u8usc=; 
-	b=L3qhB00ks7XX/mmVgFUJTFnqWl1lp44WxgxA1kLSO5uUolwn6PZ5CNyl4gp3jb1Ka2O6xNw4uDIuEw3NyPDJqLbM0475wZDSja0LsZXclwscjVRA1YpzqsGtwjEcV9wO9hVjYQFArqsjqWtsQDrUYRhcIe9T5t/vM3PmvbLRRPc=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=zohomail.in;
-	spf=pass  smtp.mailfrom=saini.naveen@zohomail.in;
-	dmarc=pass header.from=<saini.naveen@zohomail.in>
-DKIM-Signature: a=rsa-sha256; b=OvLhye8afnNv3+duzrj3sZ3GYBkQjFA51ryIKZUb1gbB6qZblAB30pCxeou6mrAZ9VR452v9uHIgWHzGc56O0PjFTPzfvJDXn1SwpHrtucLzUrmJvXs14FcOiYC2p78pwnI6xi/AcSZgfKbzGVPf5jvU2WYErk/3Y418sdMHSCw=; c=relaxed/relaxed; s=zoho; d=zohomail.in; v=1; bh=O3pMHHimYLuNC10Tv6GU9CmATcnJZcyowzMnn0u8usc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797743589326737.3498413360344;
-	Sun, 20 Dec 2026 10:43:09 +0530 (IST)
-From: Naveen Saini <saini.naveen@zohomail.in>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=mYjFD/Kp;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: jon.mason@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 24C0A152B
+	for <meta-arm@lists.yoctoproject.org>; Wed, 23 Dec 2026 10:22:38 -0800 (PST)
+Received: from H24V3P4C17.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A829C3F882
+	for <meta-arm@lists.yoctoproject.org>; Wed, 23 Dec 2026 10:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798050160; bh=65vINoOhI+ckuK87dCCkP5aiTVuAw73/JzoBWLzm9rc=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=mYjFD/KpZv6tPepR1VAEz3GG55ANVCYrNpnFAiqSaPMswpuV2i9UGfAl9vHr5nVjo
+	 nQ9RS11TQk3wjteKlEpcc2WsKD1ovnVYLNovA9AyKmHjOe+9a5XJEcXmfHX1eXXAso
+	 +FxIOTNSsLgxO5Xjyad1m4q99K/8vQTyDeKGp6cI=
+From: Jon Mason <jon.mason@arm.com>
 To: meta-arm@lists.yoctoproject.org
-Cc: Naveen Saini <saini.naveen@zohomail.in>
-Subject: [PATCH] ci/sstate-mirror.yml: fix fragment path
-Date: Sun, 20 Dec 2026 10:42:53 +0530
-Message-ID: <20261220051253.1314133-1-saini.naveen@zohomail.in>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH 2/2] arm/trusted-services: use BitBake boolean helper
+Date: Wed, 23 Dec 2026 13:22:39 -0500
+Message-ID: <20261223182239.5025-2-jon.mason@arm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223182239.5025-1-jon.mason@arm.com>
+References: <20261223182239.5025-1-jon.mason@arm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: quoted-printable
 List-Id: <meta-arm.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Sun, 20 Dec 2026 05:13:26 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7264
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <meta-arm@lists.yoctoproject.org>; Wed, 23 Dec 2026 18:22:42 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/meta-arm/message/7266
 Content-Type: text/plain; charset="utf-8"
 
-As per new layer format:
-core" -> "oe-core"
+OE-Core commit f7efa524a612 ("oe/types: Drop boolean type",
+2026-12-22) removed oe.types.boolean(). The SMM gateway recipe
+still calls it, so parsing fails with current OE-Core.
 
-Signed-off-by: Naveen Saini <saini.naveen@zohomail.in>
+Use bb.utils.to_boolean() for these checks, matching the
+replacement used in the OE-Core commit.
+
+Signed-off-by: Jon Mason <jon.mason@arm.com>
 ---
- ci/sstate-mirror.yml | 2 +-
+ .../recipes-security/trusted-services/ts-sp-smm-gateway_git.bb  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ci/sstate-mirror.yml b/ci/sstate-mirror.yml
-index df9d4e03..e8dd1bfc 100644
---- a/ci/sstate-mirror.yml
-+++ b/ci/sstate-mirror.yml
-@@ -6,4 +6,4 @@ header:
- local_conf_header:
-   sstate_mirror: |
-     BB_SIGNATURE_HANDLER = "OEEquivHash"
--    OE_FRAGMENTS += "core/yocto/sstate-mirror-cdn"
-+    OE_FRAGMENTS += "oe-core/yocto/sstate-mirror-cdn"
--- 
-2.43.0
+diff --git a/meta-arm/recipes-security/trusted-services/ts-sp-smm-gateway=
+_git.bb b/meta-arm/recipes-security/trusted-services/ts-sp-smm-gateway_gi=
+t.bb
+index 2ca43c780756..703cfb0834f2 100644
+--- a/meta-arm/recipes-security/trusted-services/ts-sp-smm-gateway_git.bb
++++ b/meta-arm/recipes-security/trusted-services/ts-sp-smm-gateway_git.bb
+@@ -8,4 +8,4 @@ TS_SP_SMM_GATEWAY_CONFIG ?=3D "default"
+ OECMAKE_SOURCEPATH =3D "${S}/deployments/smm-gateway/config/${TS_SP_SMM_=
+GATEWAY_CONFIG}-${TS_ENV}"
+=20
+ EXTRA_OECMAKE:append =3D "${@oe.utils.vartrue("SMMGW_AUTH_VAR", " -DUEFI=
+_AUTH_VAR=3DON ", "", d)}"
+-EXTRA_OECMAKE:append =3D "${@oe.utils.ifelse(oe.types.boolean(d.getVar("=
+SMMGW_AUTH_VAR")) and oe.types.boolean(d.getVar("SMMGW_INTERNAL_CRYPTO"))=
+, " -DUEFI_INTERNAL_CRYPTO=3DOn ", "")}"
++EXTRA_OECMAKE:append =3D "${@oe.utils.ifelse(bb.utils.to_boolean(d.getVa=
+r("SMMGW_AUTH_VAR")) and bb.utils.to_boolean(d.getVar("SMMGW_INTERNAL_CRY=
+PTO")), " -DUEFI_INTERNAL_CRYPTO=3DOn ", "")}"
+--=20
+2.54.0 (Apple Git-157)
 
